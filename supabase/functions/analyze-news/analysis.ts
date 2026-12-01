@@ -139,9 +139,9 @@ export function normalizeNewsAnalysis(raw: unknown, input: string): NormalizedNe
       return [{
         claim: claim.claim,
         status,
-         note: needsAbstention
-           ? freshnessRequired ? 'Not confirmed by enough independent, recent sources.' : 'Not confirmed by enough independent, verified article sources.'
-           : typeof claim.note === 'string' ? claim.note : '',
+        note: needsAbstention
+          ? freshnessRequired ? 'Not confirmed by enough independent, recent sources.' : 'Not confirmed by enough independent, verified article sources.'
+          : typeof claim.note === 'string' ? claim.note : '',
       }];
     })
     : [];

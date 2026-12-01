@@ -26,6 +26,7 @@ export type Database = {
           result: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           confidence: number
           created_at?: string
@@ -57,6 +58,7 @@ export type Database = {
           id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           full_name?: string | null
@@ -78,6 +80,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -103,6 +106,7 @@ export type Database = {
           result: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           confidence?: number | null
           created_at?: string | null
@@ -124,7 +128,7 @@ export type Database = {
     }
     Functions: {
       admin_list_analyses: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           confidence: number
           created_at: string

@@ -99,45 +99,57 @@ export const Navbar = ({
   if (variant === "authenticated") {
     return (
       <nav className="glass-card border-b border-border/50">
-        <div className="container mx-auto px-6 py-4">
-          <div className="flex items-center justify-between">
-            <Link to="/" aria-label="Authen-X home">
+        <div className="container mx-auto px-4 py-4 sm:px-6">
+          <div className="flex items-center justify-between gap-2">
+            <Link to="/" aria-label="Authen-X home" className="shrink-0">
               <Logo />
             </Link>
 
-            <div className="flex items-center gap-4">
+            <div className="flex shrink-0 items-center gap-1 sm:gap-2">
               <Button
                 variant="ghost"
                 onClick={() => navigate("/history")}
+                className="gap-0 px-2 sm:gap-2 sm:px-4"
+                title="Analysis history"
+                aria-label="Analysis history"
               >
-                <History className="mr-2 h-4 w-4" />
-                History
+                <History className="h-4 w-4 sm:mr-2" />
+                <span className="sr-only sm:not-sr-only">History</span>
               </Button>
 
               {userRole === "admin" && (
                 <Button
                   variant="ghost"
                   onClick={() => navigate("/admin")}
+                  className="gap-0 px-2 sm:gap-2 sm:px-4"
+                  title="Admin"
+                  aria-label="Admin"
                 >
-                  <Layout className="mr-2 h-4 w-4" />
-                  Admin
+                  <Layout className="h-4 w-4 sm:mr-2" />
+                  <span className="sr-only sm:not-sr-only">Admin</span>
                 </Button>
               )}
 
               <Button
                 variant="ghost"
                 onClick={() => navigate("/profile")}
+                className="gap-0 px-2 sm:gap-2 sm:px-4"
+                title="Profile"
+                aria-label="Profile"
               >
-                <User className="mr-2 h-4 w-4" />
-                Profile
+                <User className="h-4 w-4 sm:mr-2" />
+                <span className="sr-only sm:not-sr-only">Profile</span>
               </Button>
 
               <Button
                 variant="outline"
                 onClick={handleSignOut}
+                className="gap-0 px-2 sm:gap-2 sm:px-4"
+                title="Sign out"
+                aria-label="Sign out"
               >
-                <LogOut className="mr-2 h-4 w-4" />
-                Sign Out
+                <LogOut className="h-4 w-4 sm:mr-2" />
+                <span className="sr-only sm:not-sr-only">Sign Out</span>
               </Button>
             </div>
           </div>

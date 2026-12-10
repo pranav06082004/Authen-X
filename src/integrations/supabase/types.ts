@@ -17,6 +17,7 @@ export type Database = {
       analyses: {
         Row: {
           confidence: number
+          context_match: Json | null
           created_at: string
           id: string
           input_text: string | null
@@ -29,6 +30,7 @@ export type Database = {
         ComputedFields: never
         Insert: {
           confidence: number
+          context_match?: Json | null
           created_at?: string
           id?: string
           input_text?: string | null
@@ -40,6 +42,7 @@ export type Database = {
         }
         Update: {
           confidence?: number
+          context_match?: Json | null
           created_at?: string
           id?: string
           input_text?: string | null

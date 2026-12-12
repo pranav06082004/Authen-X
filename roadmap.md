@@ -24,9 +24,11 @@
 - [x] Page keeps reconnecting in the background and connects automatically
 - [x] Verified: auth service responds to credential checks again
 
-## Phase 3 — Image-vs-Story Consistency (planned)
-- [ ] Combine news text + image in one analysis
-- [ ] Flag context mismatch ("this photo doesn't match this story")
+## Phase 3 — Image-vs-Story Consistency ✅
+- [x] Add an independent Media-tab flow to compare an uploaded image against a required incident/news description
+- [x] Return cautious MATCH / MISMATCH / UNCERTAIN result, confidence, observations, and limitations
+- [x] Save the structured comparison with the image and story in the signed-in user's history
+- [x] Keep the image-authenticity analysis as a separate action; context match does not prove authenticity or event truth
 
 ## Phase 4 — Trained ML classifier (stretch, needs external model hosting)
 - [ ] EfficientNet/ConvNeXt manipulation classifier trained on CASIA/Columbia-style datasets

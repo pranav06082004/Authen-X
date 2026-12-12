@@ -12,6 +12,7 @@ import { toast } from "sonner";
 import { useAuth } from "@/lib/auth";
 import AnalysisResult from "@/components/AnalysisResult";
 import MediaAnalysisResult from "@/components/MediaAnalysisResult";
+import ContextMatchResult from "@/components/ContextMatchResult";
 import { MediaUpload } from "@/components/MediaUpload";
 import { Navbar } from "@/components/Navbar";
 
@@ -78,6 +79,31 @@ const Dashboard = () => {
     } catch (error: any) {
       console.error('Media analysis error:', error);
       toast.error(error.message || "Failed to analyze image");
+    } finally {
+      setIsAnalyzing(false);
+    }
+  };
+
+  const handleContextMatch = async () => {
+    if (!uploadedMediaUrls.length || !inputText.trim()) return;
+    setIsAnalyzing(true);
+    setResult(null);
+
+    try {
+      const { data, error } = await supabase.functions.invoke("context-match", {
+        body: {
+          imageUrl: uploadedMediaUrls[0],
+          story: inputText.trim(),
+        },
+      });
+
+      if (error) throw error;
+
+      setResult(data);
+      toast.success("Image and story comparison saved to history");
+    } catch (error: any) {
+      console.error("Context comparison error:", error);
+      toast.error(error.message || "Failed to compare image and story");
     } finally {
       setIsAnalyzing(false);
     }
@@ -187,25 +213,39 @@ const Dashboard = () => {
                     </div>
                     {uploadedMediaUrls.length > 0 && (
                       <div className="space-y-2">
-                        <Label htmlFor="media-context" className="text-sm text-foreground/90">Context (Optional)</Label>
+                        <Label htmlFor="media-context" className="text-sm text-foreground/90">News story or incident details</Label>
                         <Textarea
                           id="media-context"
-                          placeholder="Add context about the uploaded media..."
+                          placeholder="Describe the news incident shown or claimed to be shown in this image..."
                           rows={4}
                           value={inputText}
                           onChange={(e) => setInputText(e.target.value)}
                           className="border-border/60 bg-background/50 px-4 py-3 leading-relaxed focus-visible:ring-primary/40"
                         />
+                        <p className="text-xs text-muted-foreground">
+                          Required for story matching; optional for the separate image-authenticity check.
+                        </p>
                       </div>
                     )}
-                    <Button
-                      className="h-11 w-full bg-gradient-hero font-semibold shadow-lg shadow-primary/10 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-primary/20 motion-reduce:transition-none"
-                      onClick={handleMediaAnalyze}
-                      disabled={uploadedMediaUrls.length === 0 || isAnalyzing}
-                    >
-                      {isAnalyzing ? "Analyzing..." : "Analyze Image"}
-                      {!isAnalyzing && <Sparkles className="ml-2 h-4 w-4" aria-hidden="true" />}
-                    </Button>
+                    <div className="grid gap-3 sm:grid-cols-2">
+                      <Button
+                        className="h-11 w-full bg-gradient-hero font-semibold shadow-lg shadow-primary/10 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-primary/20 motion-reduce:transition-none"
+                        onClick={handleContextMatch}
+                        disabled={uploadedMediaUrls.length === 0 || !inputText.trim() || isAnalyzing}
+                      >
+                        {isAnalyzing ? "Comparing..." : "Check Image & Story"}
+                        {!isAnalyzing && <Link2 className="ml-2 h-4 w-4" aria-hidden="true" />}
+                      </Button>
+                      <Button
+                        variant="outline"
+                        className="h-11 w-full border-primary/30 font-semibold transition-colors duration-300 hover:border-primary/60 hover:bg-primary/5 motion-reduce:transition-none"
+                        onClick={handleMediaAnalyze}
+                        disabled={uploadedMediaUrls.length === 0 || isAnalyzing}
+                      >
+                        {isAnalyzing ? "Analyzing..." : "Check Image Authenticity"}
+                        {!isAnalyzing && <Sparkles className="ml-2 h-4 w-4" aria-hidden="true" />}
+                      </Button>
+                    </div>
                   </TabsContent>
                 </Tabs>
               </CardContent>
@@ -213,7 +253,9 @@ const Dashboard = () => {
 
             {result && (
               <div className="mt-8">
-                {result.kind === 'media' ? (
+                {result.kind === 'context_match' ? (
+                  <ContextMatchResult result={result} imageUrl={uploadedMediaUrls[0]} />
+                ) : result.kind === 'media' ? (
                   <MediaAnalysisResult result={result} imageUrl={uploadedMediaUrls[0]} />
                 ) : (
                   <AnalysisResult result={result} />

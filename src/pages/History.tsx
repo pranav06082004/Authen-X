@@ -146,7 +146,7 @@ const History = () => {
                         URL: {analysis.input_url}
                       </p>
                     )}
-                    {analysis.key_phrases && analysis.key_phrases.length > 0 && (
+                    {!analysis.context_match && analysis.key_phrases && analysis.key_phrases.length > 0 && (
                       <div className="flex flex-wrap gap-2">
                         {analysis.key_phrases.map((phrase: string, idx: number) => (
                           <Badge key={idx} variant="outline" className="text-xs">
